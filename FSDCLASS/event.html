@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events in JavaScript</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        .box-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .box {
+            width: 180px;
+            height: 180px;
+            background-color: rgb(115, 203, 222);
+            border: 2px solid #333;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            user-select: none;
+            font-weight: bold;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>Events in JavaScript</h1>
+
+    <div class="box-container">
+        <div class="box">Box 1</div>
+        <div class="box">Box 2</div>
+        <div class="box">Box 3</div>
+    </div>
+
+    <button id="newBtn">New Button</button>
+
+    <script>
+        const boxes = document.querySelectorAll(".box");
+        const newBtn = document.getElementById("newBtn");
+
+        boxes.forEach((box, index) => {
+            box.addEventListener("mousedown", function () {
+                alert("Mouse button is down on Box " + (index + 1));
+            });
+
+            box.addEventListener("mouseup", function () {
+                alert("Mouse button is up on Box " + (index + 1));
+            });
+
+            box.addEventListener("click", function () {
+                alert("Mouse clicked on Box " + (index + 1));
+            });
+        });
+
+        newBtn.addEventListener("click", function () {
+            alert("New button clicked!");
+        });
+    </script>
+</body>
+</html>
